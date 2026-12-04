@@ -1,0 +1,11 @@
+{
+  "name": "ganga-rush-ai-front-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI front desk prototype for an adventure operator: booking assistant, customer memory, operator screen.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

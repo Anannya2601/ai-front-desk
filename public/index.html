@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ganga Rush Adventures — AI front desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">GR</span>
+        <div>
+          <h1>Ganga Rush Adventures</h1>
+          <p>AI front desk · concept build · Rishikesh</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="tag">Built for the desk, not the owner</span>
+        <span class="live"><span class="dot"></span>live inventory</span>
+        <button class="ghost" id="reset" type="button">Reset demo</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card chat">
+        <header class="card-head">
+          <div>
+            <h2>Customer chat</h2>
+            <p>WhatsApp and walk-in enquiries</p>
+          </div>
+          <div class="chat-actions">
+            <span class="badge" id="identity-badge">New number</span>
+            <button class="ghost" id="new-chat" type="button">New chat</button>
+          </div>
+        </header>
+        <div class="chat-log" id="chat-log">
+          <div class="chat-empty">
+            <p><strong>This is the customer's side.</strong></p>
+            <p>Send a message below, or start with one of the scripts. Everything the assistant does lands on the desk screen on the right.</p>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer">
+          <input id="chat-input" placeholder="Type as the customer…" autocomplete="off" aria-label="Customer message" />
+          <button type="submit">Send</button>
+        </form>
+        <div class="scripts">
+          <p>Scripts</p>
+          <div id="scripts"></div>
+        </div>
+      </section>
+
+      <section class="console">
+        <div class="stats" id="stats"></div>
+
+        <div class="card">
+          <header class="card-head">
+            <div>
+              <h2>Live inventory</h2>
+              <p>The shelf the assistant is allowed to sell from</p>
+            </div>
+            <select id="date-select" aria-label="Day"></select>
+          </header>
+          <div id="inventory" class="inventory"></div>
+        </div>
+
+        <div class="card" id="queue-card" hidden>
+          <header class="card-head">
+            <div>
+              <h2>Reschedule queue</h2>
+              <p>Slot cancelled → move everyone, then notify</p>
+            </div>
+            <span class="pill" id="queue-count"></span>
+          </header>
+          <div id="queue"></div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <div>
+              <h2>Needs a human</h2>
+              <p>What the assistant refused to guess at</p>
+            </div>
+            <span class="pill" id="question-count"></span>
+          </header>
+          <div id="questions"></div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <div>
+              <h2>Today’s enquiries</h2>
+              <p>What was promised, what’s open, who follows up</p>
+            </div>
+          </header>
+          <div id="enquiries" class="enquiries"></div>
+        </div>
+
+        <div class="card">
+          <header class="card-head">
+            <div>
+              <h2>Customer memory</h2>
+              <p>What the next chat already knows</p>
+            </div>
+          </header>
+          <div id="customers" class="customers"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

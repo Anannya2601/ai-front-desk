@@ -1,0 +1,191 @@
+# Saturday Rush — an AI front desk for adventure operators
+
+A working prototype for **Bucketlistt / OkGhumo**, built around one decision:
+**we are building for the desk staff, not the owner.**
+
+> **Our product is for the person at the desk of a small adventure operator. On a busy
+> Saturday they lose 15–30 enquiries because they are fitting life jackets, not answering
+> the phone. We fix it by letting OkGhumo answer WhatsApp and calls from the operator's own
+> live seat stock, and hand anything unsafe or unusual to the desk with the context attached.
+> They'd pay because one recovered group of six covers a month.**
+
+```
+npm run dev        # → http://127.0.0.1:4321
+```
+
+No dependencies, no API keys, no build step. Node 20+.
+
+One made-up operator (**Ganga Rush Adventures**, Rishikesh — labelled concept throughout),
+made-up slots, made-up guests. No real phone numbers, no payments, no WhatsApp connection.
+
+---
+
+## What is in the prototype
+
+Three things, working together, as the brief asks.
+
+**1. An assistant that answers with real inventory.** Chat with the customer on the left. It
+quotes from the activity's price table, applies the 6+ and 10+ group discounts and the weekend
+rate, checks seat counts per slot, and when a slot is full it says no and offers what is actually
+open. It collects name and number, writes the booking into inventory, and the seats come off the
+shelf on the operator screen in the same second.
+
+**2. Memory per customer.** Any chat that produces a phone number becomes a customer profile:
+last plan, group size, preferences, open questions. Hit **New chat**, send `Hi, this is Rhea —
+9811022114`, and the assistant opens with her existing booking instead of "how can I help".
+
+**3. A desk screen for 8 pm.** Every enquiry, what was promised, what is still open, who owns it,
+and a reschedule queue for when the river rises. Plus the two things that make it trustworthy:
+the **unanswered questions queue** (answers become approved answers) and the **customer memory**
+panel.
+
+### A two-minute demo
+
+1. Click **`6 of us for rafting this Saturday, 10 am`**. The 10 am slot is sold out — the
+   assistant refuses to overbook and offers 7 am and 1 pm. Pick 1 pm, answer the safety question,
+   give a name and a number (use a fresh guest, e.g. Aditi Sharma / 9811122233). Watch the 1 pm
+   seat count drop on the right.
+2. In the same chat, **`Make it 9 people`** — it re-checks capacity, re-applies the group
+   discount and updates the same booking. Then **`What should we bring?`**.
+3. Click **`My son is 14 — can he do the bungee?`** — it answers from the activity rules, not
+   from vibes: 12+, 40–110 kg, guardian at the counter. Ask **`my son is 10`** in a rafting chat
+   and it refuses and offers the family float instead.
+4. **Reset demo**, then click **`Hi, this is Rhea — 9811022114`**. It does not start from zero:
+   it pulls up her existing booking (GR-1041, 6 seats, 1 pm) and offers to change it.
+5. Click **`Do you have lockers for laptops?`** — it refuses to guess, and the question appears
+   under **Needs a human**. Type an answer, hit Approve, then **New chat** and ask the same
+   question: it now answers, because the desk approved it.
+6. Cancel a slot in **Live inventory** (the ✕). The **Reschedule queue** appears with the exact
+   message that would go to each guest; one click moves everyone and logs the notification.
+7. Click **`We are 14 from office, need a GST invoice`** — straight to a human, as it should be.
+
+### The line between AI and human
+
+| The assistant owns | A human must own |
+| --- | --- |
+| Availability, times, prices, group discounts | Refunds, complaints, anything after an injury |
+| Safety **rules** (stated verbatim from config) | Medical conditions, pregnancy, borderline weight |
+| Taking the booking and writing it to inventory | Groups over 12, GST invoices, corporate quotes |
+| Notifying guests when a slot is cancelled | Changing the day/time of a confirmed booking |
+| Answering from the desk's approved answers | Any question with no approved answer |
+
+Why that line: the operator carries the liability. The assistant may only *state* a rule, never
+negotiate one, and anything that depends on judgement goes to a person with the conversation
+attached. The model is allowed to talk; it is not allowed to invent facts.
+
+### What is real vs. mocked
+
+| Real | Mocked |
+| --- | --- |
+| Inventory, seat decrement, overbooking checks, price maths | The operator and all data |
+| Conversation state, memory, escalation, FAQ learning | WhatsApp / telephony (no messages are sent) |
+| Operator screen actions, reschedule flow, audit trail | Payments (pay at counter) |
+| Hinglish-ish input parsing ("kal", "6 log", "subah") | Voice. Not built.
+| A deterministic assistant | The LLM. Production would use an LLM for language and tool calls for facts, with this rules engine as the guardrail. |
+
+---
+
+## The business case
+
+Facts below are from public sources (Nov 2026); everything else is a stated assumption, not a
+finding.
+
+**What the companies do.** Bucketlistt is the consumer marketplace (₹22.5 Cr of bookings in its
+first 10 months, 12,000+ customers). OkGhumo is the operator back office, live since March 2026:
+bookings, **live seat stock**, agent payouts, commissions, GST, settlements, check-ins. OkGhumo
+already passes that live inventory to Bucketlistt so marketplace bookings confirm instantly.
+Sources: [Titan Capital](https://titancapital.vc/portfolio/bucketlistt),
+[TravHQ](https://www.travhq.com/industry/startup-feature/bucketlistt-com-raises-rs-7-6-crore-for-rishikesh-activity-s/),
+[okghumo.in](https://okghumo.in/), [bucketlistt.com](https://www.bucketlistt.com/).
+
+That is the whole strategic argument: **the AI does not need a new inventory source.** The
+operator already maintains seat counts for agents and the marketplace. The front desk reads the
+same shelf. That is why this belongs inside OkGhumo and not as a standalone chatbot.
+
+### 1. Who is it for?
+
+The **desk staff** — one or two people at a 1–5 vehicle rafting operation in Brahmapuri or
+Shivpuri who answer the phone, the WhatsApp Business number, the walk-in counter and the agent
+calls, while also handing out helmets. What they hate is not the selling. It is the 8 pm
+reconciliation: 20 missed calls, a notebook of half-written callbacks, and no idea which of them
+were real customers.
+
+We deliberately did not build for the owner. The owner's problem is margin and reviews; the
+desk's problem is a queue they physically cannot clear. An owner buys software they will not
+use; the desk adopts software that removes their worst hour. The owner signs, the desk decides
+whether it survives week two.
+
+### 2. Where does AI stop?
+
+See the table above. The short version: **AI for volume, humans for liability.** The assistant
+answers the 30 questions that are the same every Saturday, and escalates the five that are not —
+with the transcript, the guest's number and the exact thing that was asked.
+
+The prototype enforces this in code, not in a prompt: safety limits live in activity config,
+medical and pregnancy go to a human, groups over 12 never get an AI quote, and unknown questions
+are logged instead of answered.
+
+### 3. What would they pay?
+
+**₹2,499/month flat**, including 300 conversations, ₹8 per conversation after that. Fourteen-day
+pilot on two Saturdays, free, measured on recovered enquiries.
+
+Why flat and not per booking: a per-booking fee makes the desk feel taxed for calls they used to
+answer free, and it makes the operator root for the AI to *not* be used. Flat is also predictable
+next to the thing it replaces — a part-time phone person at ₹12,000–18,000/month.
+
+Why it clears: an average rafting seat is ₹1,499; a group is ~3.5 seats, so an enquiry is worth
+about ₹5,000. If the assistant recovers **one group a month**, that is 2× the price. Our claim to
+test in the pilot is much higher — that the desk misses 10+ enquiries on a Saturday, and half of
+those are bookable.
+
+The owner-facing version of this argument is cheaper than OTA commission (15–20%) and protects
+direct bookings, which is the number the owner actually watches.
+
+### 4. First 20 operators
+
+Rishikesh is a cluster, not a market: the operators are within 6 km of each other and talk to each
+other daily. OkGhumo already lists 38 vendors, so the first 20 are not cold.
+
+1. Pull the 10 OkGhumo vendors with the highest Saturday seat volume. Those are the ones whose
+   desks are drowning.
+2. Visit at **6:30 am**, before the first batch — the only hour the desk lead is not on the river.
+   Demo on their own inventory, not our mock: "cancel this slot, watch what your guest gets."
+3. Ask for two Saturdays, not a contract. Success = enquiries answered after 6 pm and while the
+   desk is at the counter, and rupees recovered.
+4. The yes is operational, not emotional: no new system (it is inside OkGhumo), no website change,
+   no new number (official WhatsApp Business API on the number they already use).
+5. Then the adjacent categories with the same Saturday: bungee and paragliding in Bir, then gyms,
+   salons and turfs — same lost-call problem, sold self-serve.
+
+### 5. What could go wrong
+
+| Risk | Prevention in this build |
+| --- | --- |
+| AI gets a safety question wrong | Limits come from activity config, not generation. It states the rule and stops. Medical/pregnancy/borderline weight → human. Every booking carries the exact safety answer given. |
+| Overbooking | Seat count is decremented at the moment of confirmation, re-checked at write. If it fails, the assistant apologises and offers real open slots — never a phantom seat. |
+| Made-up price or availability | Prices and seats come from inventory only. The assistant has no other source of truth, so it cannot quote a number it did not read. |
+| Loss of trust / "talking to a robot" | First message identifies itself. A person is one message away in every conversation. Escalations carry the transcript so the guest doesn't repeat themselves. |
+| Operator stops updating inventory | Then any channel sells phantom seats. Mitigation: this is the inventory they already keep for agents and the marketplace; plus nightly reconciliation against the day's tickets. |
+| WhatsApp policy and cost | Official Business API, template messages for cancellations, ~₹0.7–1 per conversation — inside the ₹8 overage. |
+| Privacy | Phone numbers and transcripts stored; no voice recorded without consent; 90-day retention. |
+| Hinglish and low-confidence input | Partial handling here ("kal", "6 log", "subah"). In production, low confidence asks one clarifying question and then escalates rather than guessing. |
+
+---
+
+## Not done yet (say this out loud before the demo)
+
+**We have not interviewed real businesses.** The brief asks for two; this build does not fake
+them. The business case above is sourced or explicitly assumed. Before pitching, run this script
+with two operators and fill the gaps:
+
+1. "Walk me through last Saturday, hour by hour."
+2. "How many calls and WhatsApp messages came in? How many did you miss?"
+3. "What happened to the missed ones — did anyone call back?"
+4. "Which questions do you answer the same way every time?"
+5. "What would you never let a machine answer?"
+6. "If this recovered two groups a month, what would it be worth to you?"
+
+Log the numbers, not the adjectives. Then replace the assumptions in section 3 with their
+answers. Also not built: voice, real WhatsApp, payments, multi-operator tenancy, and the 30–45
+second reel.
