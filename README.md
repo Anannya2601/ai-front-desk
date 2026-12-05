@@ -9,9 +9,9 @@ A working prototype for **Bucketlistt / OkGhumo**, built around one decision:
 > live seat stock, and hand anything unsafe or unusual to the desk with the context attached.
 > They'd pay because one recovered group of six covers a month.**
 
-**Live demo → <https://shreyxugsot.github.io/ai-front-desk/>**
+**OkGhumo vendor UI:** the source is in `public/`, and the self-contained GitHub Pages build is in `docs/`. To publish this fork's demo, serve `main` / `docs` with GitHub Pages.
 
-The hosted link is the same prototype with the rules engine running inside the browser tab, so
+The Pages build is the same prototype with the rules engine running inside the browser tab, so
 nobody has to sign up and nothing can break if the repo sleeps. Each visitor gets their own copy
 of the inventory — good for showing operators, because two people poking at the desk screen at
 the same time don't overwrite each other.
