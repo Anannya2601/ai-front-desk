@@ -26,8 +26,8 @@ const SCRIPTS = [
 ];
 
 const EMPTY_CHAT = `<div class="chat-empty">
-  <p><strong>This is the customer's side.</strong></p>
-  <p>Send a message below, or start with one of the scripts. Everything the assistant does lands on the desk screen on the right.</p>
+  <p><strong>Your adventure starts with a question.</strong></p>
+  <p>Ask about prices, seats or safety rules. Try an example below and watch the live desk update as the conversation unfolds.</p>
 </div>`;
 
 async function api(path, body) {
@@ -348,7 +348,10 @@ document.addEventListener('click', (ev) => {
     return;
   }
   const script = ev.target.closest('[data-script]');
-  if (script) send(script.dataset.script);
+  if (script) {
+    send(script.dataset.script);
+    if (!script.closest('#scripts')) el('workspace').scrollIntoView({ behavior: 'smooth' });
+  }
 });
 
 document.addEventListener('submit', async (ev) => {
@@ -371,6 +374,16 @@ document.addEventListener('submit', async (ev) => {
 el('composer').addEventListener('submit', (ev) => {
   ev.preventDefault();
   send(el('chat-input').value);
+});
+
+el('header-search').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const input = el('header-search-input');
+  const query = input.value.trim();
+  if (!query) return;
+  send(query);
+  input.value = '';
+  el('workspace').scrollIntoView({ behavior: 'smooth' });
 });
 
 el('date-select').addEventListener('change', (ev) => {

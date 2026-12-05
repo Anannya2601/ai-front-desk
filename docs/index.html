@@ -3,31 +3,71 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ganga Rush Adventures — AI front desk</title>
+    <title>OkGhumo Front Desk — Vendor operations concept</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="booking-strip">OKGHUMO VENDOR EXPERIENCE <span>·</span> FRONT DESK CONCEPT DEMO</div>
     <header class="topbar">
       <div class="brand">
-        <span class="mark">GR</span>
-        <div>
-          <h1>Ganga Rush Adventures</h1>
-          <p>AI front desk · concept build · Rishikesh</p>
-        </div>
+        <span class="brand-logo-wrap"><img src="./okghumo-logo.png" alt="OkGhumo" /></span>
+        <span class="brand-caption">AI front desk <small>Ganga Rush Adventures · Rishikesh</small></span>
       </div>
+      <form class="header-search" id="header-search" role="search">
+        <input id="header-search-input" aria-label="Ask the front desk" placeholder="Ask about bookings, seats or safety" autocomplete="off" />
+        <button type="submit" aria-label="Ask the front desk">⌕</button>
+      </form>
       <div class="topbar-meta">
-        <span class="tag">Built for the desk, not the owner</span>
-        <span class="live"><span class="dot"></span>live inventory</span>
+        <span class="live"><span class="dot"></span>Live inventory</span>
         <button class="ghost" id="reset" type="button">Reset demo</button>
       </div>
     </header>
+    <nav class="activity-nav" aria-label="Vendor dashboard sections">
+      <a href="#workspace">Overview</a>
+      <a href="#inventory-panel">Live inventory</a>
+      <a href="#questions-panel">Needs a human</a>
+      <a href="#enquiries-panel">Enquiries</a>
+      <a href="#customers-panel">Customers</a>
+    </nav>
+
+    <section class="hero" aria-label="OkGhumo front desk overview">
+      <div class="hero-content">
+        <span class="hero-kicker">VENDOR OPERATIONS / AI FRONT DESK</span>
+        <h1>Every enquiry.<br /><em>One connected desk.</em></h1>
+        <p>Turn questions into confirmed seats using live inventory, clear safety rules and a human handoff when it matters.</p>
+        <a class="hero-cta" href="#workspace">Open vendor dashboard <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-preview" aria-label="Front desk workflow preview">
+        <div class="preview-top"><span><i></i><i></i><i></i></span><strong>Vendor Dashboard</strong><b>Live</b></div>
+        <div class="preview-card"><small>INCOMING ENQUIRY</small><strong>Rafting · 6 guests · Saturday</strong><span>Customer chat captures the plan</span></div>
+        <div class="preview-connector">↓</div>
+        <div class="preview-card"><small>AVAILABILITY CHECK</small><strong>Live seats and pricing</strong><span>Only open inventory can be offered</span></div>
+        <div class="preview-connector">↓</div>
+        <div class="preview-card preview-last"><small>DESK OUTCOME</small><strong>Booking or human follow-up</strong><span>Every promise appears in one place</span></div>
+      </div>
+    </section>
+
+    <section class="explore" aria-label="Front desk workflow">
+      <div class="section-intro">
+        <div><span class="eyebrow">VENDOR JOURNEY</span><h2>From first message to daily operations</h2></div>
+        <p>A clear four-step workflow for the person at the desk.</p>
+      </div>
+      <div class="explore-grid">
+        <a class="explore-card" href="#workspace"><span class="explore-icon">✉<b>1</b></span><span class="explore-info"><strong>Customer enquiry</strong><span>Capture the request and customer context.</span><small>STEP 01</small></span></a>
+        <a class="explore-card" href="#inventory-panel"><span class="explore-icon">▦<b>2</b></span><span class="explore-info"><strong>Activity &amp; seats</strong><span>Check rules, pricing and live capacity.</span><small>STEP 02</small></span></a>
+        <a class="explore-card" href="#enquiries-panel"><span class="explore-icon">✓<b>3</b></span><span class="explore-info"><strong>Booking tracking</strong><span>See every confirmed seat and promise.</span><small>STEP 03</small></span></a>
+        <a class="explore-card" href="#questions-panel"><span class="explore-icon">↗<b>4</b></span><span class="explore-info"><strong>Human follow-up</strong><span>Resolve exceptions with the full context.</span><small>STEP 04</small></span></a>
+      </div>
+    </section>
+
+    <div class="desk-heading" id="workspace"><div><span class="eyebrow">VENDOR DASHBOARD</span><h2>Ganga Rush Adventures <span>front desk</span></h2></div><span class="desk-heading-note">Rishikesh operator · concept data</span></div>
 
     <main class="layout">
       <section class="card chat">
         <header class="card-head">
           <div>
-            <h2>Customer chat</h2>
-            <p>WhatsApp and walk-in enquiries</p>
+            <h2>Ask the front desk</h2>
+            <p>Customer view · instant answers and bookings</p>
           </div>
           <div class="chat-actions">
             <span class="badge" id="identity-badge">New number</span>
@@ -54,11 +94,11 @@
       <section class="console">
         <div class="stats" id="stats"></div>
 
-        <div class="card">
+        <div class="card" id="inventory-panel">
           <header class="card-head">
             <div>
-              <h2>Live inventory</h2>
-              <p>The shelf the assistant is allowed to sell from</p>
+              <h2>Live availability</h2>
+              <p>Real-time seats across every adventure</p>
             </div>
             <select id="date-select" aria-label="Day"></select>
           </header>
@@ -76,7 +116,7 @@
           <div id="queue"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="questions-panel">
           <header class="card-head">
             <div>
               <h2>Needs a human</h2>
@@ -87,7 +127,7 @@
           <div id="questions"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="enquiries-panel">
           <header class="card-head">
             <div>
               <h2>Today’s enquiries</h2>
@@ -97,7 +137,7 @@
           <div id="enquiries" class="enquiries"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="customers-panel">
           <header class="card-head">
             <div>
               <h2>Customer memory</h2>
